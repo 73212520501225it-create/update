@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart PDF Assistant</title>
+<style>
+body {
+    background: #e8f0fe;
+    font-family: Arial;
+    text-align: center;
+    padding: 40px;
+}
+.box {
+    background: white;
+    padding: 30px;
+    max-width: 450px;
+    margin: auto;
+    border-radius: 15px;
+}
+h1 { color: #303f9f; }
+input {
+    padding: 12px;
+    margin: 12px;
+    width: 80%;
+}
+button {
+    background: #303f9f;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+}
+#answer {
+    color: green;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+<h1>🤖 PDF AI Assistant</h1>
+<p>Upload your PDF document</p>
+
+<input type="file" id="file" accept=".pdf">
+
+<p>Ask your question</p>
+<input type="text" id="question"
+placeholder="Type your question">
+
+<br>
+<button onclick="chat()">Ask AI</button>
+
+<p id="answer"></p>
+</div>
+
+<script>
+function chat() {
+    let file = document.getElementById("file").files[0];
+    let q = document.getElementById("question").value;
+
+    if (!file) {
+        alert("Please upload PDF!");
+    }
+    else if (q.trim() == "") {
+        alert("Please enter question!");
+    }
+    else {
+        document.getElementById("answer").innerHTML =
+        "PDF Uploaded Successfully!<br>" +
+        "Question: " + q +
+        "<br>Connect AI backend to get PDF answers.";
+    }
+}
+</script>
+</body>
+</html>
